@@ -1,0 +1,481 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --purple-600: #8b5cf6;
+  --purple-700: #7c3aed;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Dark theme base */
+body.dark {
+  background: #0f0f0f;
+  color: #e5e5e5;
+}
+
+/* Light theme base */
+body.light {
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+/* Scrollbar styling for dark mode */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* Scrollbar hide utility */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Simplified Fade in animations - Only opacity */
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+}
+
+/* Simplified Slide animations - Only opacity */
+.slide-in-left {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.slide-in-left.is-visible {
+  opacity: 1;
+}
+
+.slide-in-right {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.slide-in-right.is-visible {
+  opacity: 1;
+}
+
+/* Simplified Scale up - Only opacity */
+.scale-up {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.scale-up.is-visible {
+  opacity: 1;
+}
+
+/* Rotate in animation - Removed for performance */
+.rotate-in {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.rotate-in.is-visible {
+  opacity: 1;
+}
+
+/* Industrial pattern overlay - Static version (no animation) */
+.industrial-pattern {
+  background-image: 
+    linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, 0.02) 25%, rgba(255, 255, 255, 0.02) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.02) 75%, rgba(255, 255, 255, 0.02) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, 0.02) 25%, rgba(255, 255, 255, 0.02) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.02) 75%, rgba(255, 255, 255, 0.02) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+}
+
+/* Static Gradient Background (no animation) */
+.animated-gradient {
+  background: linear-gradient(-45deg, #0f0f0f, #1a1a1a, #0f0f0f, #2a1a3a);
+}
+
+/* Glass Morphism Effect - Simplified (less blur) */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glow effects - Static (no animation) */
+.glow-purple {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3),
+              0 0 40px rgba(139, 92, 246, 0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+.glow-purple:hover {
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.5),
+              0 0 60px rgba(139, 92, 246, 0.3);
+}
+
+/* Floating Animation - Removed for performance */
+/* Rotate Animation - Removed for performance */
+/* Pulse Animation - Removed for performance */
+
+/* Particles Background - Removed for performance */
+
+/* Text Gradient - Static (no animation) */
+.text-gradient {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 3D Card Hover Effect - Removed for performance */
+.card-3d {
+  /* No animation */
+}
+
+/* Shimmer Effect - Removed for performance */
+
+/* Magnetic Hover Effect */
+.magnetic {
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Typewriter Effect - Removed for performance */
+.typewriter {
+  /* Static text, no animation */
+}
+
+/* Parallax Container */
+.parallax-container {
+  perspective: 1000px;
+  height: 100%;
+}
+
+/* Button Ripple Effect */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Neon Border Effect */
+.neon-border {
+  border: 2px solid transparent;
+  background: linear-gradient(45deg, #8b5cf6, #ec4899) padding-box,
+              linear-gradient(45deg, #8b5cf6, #ec4899) border-box;
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(139, 92, 246, 0.5),
+                0 0 10px rgba(139, 92, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.8),
+                0 0 30px rgba(139, 92, 246, 0.5),
+                0 0 40px rgba(139, 92, 246, 0.3);
+  }
+}
+
+/* Premium Badge Effect */
+.premium-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-badge::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* Premium Card Hover Effect */
+.premium-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899, #8b5cf6);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.premium-card:hover::after {
+  opacity: 1;
+}
+
+/* Elegant Text Shadow */
+.text-elegant {
+  text-shadow: 0 2px 20px rgba(139, 92, 246, 0.3);
+}
+
+/* Smooth Scale on Hover */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+/* Advanced Magnetic Effect */
+.magnetic-hover {
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.magnetic-hover:hover {
+  transform: translateY(-8px) rotateX(5deg) rotateY(-5deg);
+}
+
+/* Premium Loading Animation - Removed for performance */
+
+/* Advanced Glow - Static (no animation) */
+.glow-advanced {
+  position: relative;
+}
+
+.glow-advanced::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(20px);
+  opacity: 0.5;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.glow-advanced:hover::before {
+  opacity: 0.8;
+}
+
+/* Premium Card Tilt Effect - Simplified */
+.card-tilt {
+  transition: transform 0.3s ease;
+}
+
+.card-tilt:hover {
+  transform: translateY(-5px);
+}
+
+/* Elegant Border - Static (no animation) */
+.border-gradient {
+  position: relative;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+  border-radius: inherit;
+}
+
+.border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899, #8b5cf6);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.border-gradient:hover::before {
+  opacity: 1;
+}
+
+/* Animated Background Gradient for Buttons */
+.bg-size-200 {
+  background-size: 200% 200%;
+}
+
+.bg-pos-0 {
+  background-position: 0% 50%;
+}
+
+.bg-pos-100 {
+  background-position: 100% 50%;
+}
+
+/* Slow Rotation Animations - Removed for performance */
+
+/* Advanced Glass Morphism - Simplified */
+.glass-premium {
+  background: rgba(26, 26, 26, 0.7);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Enhanced Text Gradient - Static (no animation) */
+.text-gradient-animated {
+  background: linear-gradient(
+    90deg,
+    #8b5cf6 0%,
+    #ec4899 25%,
+    #f59e0b 50%,
+    #ec4899 75%,
+    #8b5cf6 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Magnetic Hover Effect */
+.magnetic {
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.magnetic:hover {
+  transform: translateY(-5px) scale(1.05);
+}
+
+/* Particle Glow Effect - Removed for performance */
+
+/* Advanced Shine Effect */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 70%
+  );
+  transform: rotate(45deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+/* Enhanced Glow Effects */
+.glow-yellow {
+  filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.5));
+}
+
+.glow-blue {
+  filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5));
+}
+
+.glow-purple {
+  filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.5));
+}
+
+/* Premium Card Hover Effects */
+.premium-card-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+}
+
+/* Advanced Ripple Effect */
+.ripple-premium {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-premium::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.ripple-premium:active::after {
+  width: 300px;
+  height: 300px;
+}
+
